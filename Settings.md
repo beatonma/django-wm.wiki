@@ -1,20 +1,70 @@
 `django-wm` can be customised via your project's `settings` module.
 
-1. [Required settings](#required-settings)
-2. [Optional settings](#optional-settings)
-3. [Sample `settings.py`](#sample)
+- [Example `settings.py`](#example)
+- [Required settings](#required-settings)
+- [Optional settings](#optional-settings)
+
+
+## Example
+
+```python
+# settings.py
+
+
+"""
+Required
+"""
+DOMAIN_NAME = "example.org"
+INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.messages",
+    "django.contrib.sessions",
+    "django.contrib.staticfiles",
+    "mentions",
+    # ...
+]
+
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "mentions.middleware.WebmentionHeadMiddleware",
+    # ...
+]
+
+
+"""
+Optional
+"""
+WEBMENTIONS_ALLOW_SELF_MENTIONS: bool = True
+WEBMENTIONS_AUTO_APPROVE: bool = False
+WEBMENTIONS_DASHBOARD_PUBLIC: bool = False
+WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED: bool = False
+WEBMENTIONS_MAX_RETRIES: int = 5
+WEBMENTIONS_RETRY_INTERVAL: int = 600
+WEBMENTIONS_TIMEOUT: float = 10
+WEBMENTIONS_URL_SCHEME: str = "https"
+WEBMENTIONS_USE_CELERY: bool = True
+```
 
 
 ## Required settings
 
-You must include:
+
 - `DOMAIN_NAME: str`: The name of your server. This is used to build absolute URLs to your content.
+
+- `INSTALLED_APPS`: Add `mentions` to the list.
+
+- `MIDDLEWARE`: Add [`mentions.middleware.WebmentionHeadMiddleware`](./Middleware#webmentionheadmiddleware) to the list.
+
 
 
 ## Optional settings
-
-The rest of the settings are optional and have the types and default values shown below.
-
 
 ### <a id="WEBMENTIONS_ALLOW_SELF_MENTIONS"></a>Allow self-mentions
 `WEBMENTIONS_ALLOW_SELF_MENTIONS: bool = True`
@@ -31,7 +81,7 @@ Whether received webmentions are automatically approved for public display. If `
 ### <a id="WEBMENTIONS_DASHBOARD_PUBLIC"></a>Public Dashboard View
 `WEBMENTIONS_DASHBOARD_PUBLIC: bool = False`
 
-Whether the [Dashboard View](./Views.md#dasboard) can be accessed by anonymous users. If `False`, only users with [permission](Permissions.md#view_webmention_dashboard) can access it.
+Whether the [webmentions dashboard](./Endpoints#webmention-dashboard) can be accessed by anonymous users. If `False`, only users with [permission](Permissions#view_webmention_dashboard) can access it.
 
 
 ### <a id="WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED"></a>Model required
@@ -68,7 +118,3 @@ May be either `https` or `http`. It should be `https`. This is used along with `
 `WEBMENTIONS_USE_CELERY: bool = True`
 
 Whether to use [Celery](https://docs.celeryq.dev/en/stable/) for processing webmentions. If `False`, you will need to run `python manage.py pending_mentions` to process webmentions.
-
-
-
-# Sample
