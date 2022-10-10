@@ -32,8 +32,6 @@ Represents a [webmention](https://indieweb.org/Webmention) that you received fro
 
 This should be inherited by any model that you want to be capable of sending [webmentions](https://indieweb.org/Webmention). Your model must override the `all_text()` and `get_absolute_url()` methods. If your model does not have a `slug` field you must also override the `resolve_from_url_kwargs` `@classmethod`.
 
-<details><summary>Example implementation</summary>
-
 ```python
     # Example implementation
     class Article(MentionableMixin, models.Model):
@@ -62,4 +60,3 @@ This should be inherited by any model that you want to be capable of sending [we
             """
             return Article.objects.get(pk=article_id)
 ```
-</details>
