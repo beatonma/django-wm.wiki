@@ -1,5 +1,36 @@
 Sending or receiving a webmention can take some time to complete so these processes are handled in tasks which run separately from your main server process.
 
-These tasks may be handled by Celery (recommended), or by running the [`pending_mentions`](./Management-Commands.md) management command.
+These tasks may be handled by Celery (recommended), or by running the [`pending_mentions`](./Management-Commands#pending_mentions) management command.
 
-TODO
+
+## Sending a webmention
+
+When you save your [`MentionableMixin`](./Models#mentionablemixin) model instance, `django-wm` will scan its HTML content (via its`all_text()` method) for `<a>` links.
+
+For each link found, `django-wm` will:
+1. Fetch the target of the link.
+1. Check the response to find a [webmention endpoint](Endpoints#webmention).
+1. If found, submit a webmention to that endpoint. This will look something like:  
+```json
+{
+    "target": "https://their-domain.org/their-blog/",
+    "source": "https://your-domain.org/your-article/"
+}
+```  
+ 1. The target server will/should then do some checks to verify your webmention.
+
+
+## Receiving a webmention
+
+1. Your [webmention endpoint](Endpoints#webmention) will receive a webmention which will look something like:  
+```json
+{
+    "target": "https://your-domain.org/your-article/",
+    "source": "https://their-domain.org/their-blog/"
+}
+```
+
+1. Check that the `target` URL points to something on our server.
+1. Fetch the source content.
+1. Check that the source content actually contains a link to the `target`.
+1. Parse the context of the `target` link in the `source` content to try and find an author's `h-card` and any microformats that describe the webmention.
