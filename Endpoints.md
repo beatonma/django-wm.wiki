@@ -1,4 +1,6 @@
-For `django-wm` to work, you will need to include its URLs to your project's `urlpatterns`. The path is arbitrary, but `webmention/` will be assumed throughout this documentation for simplicity.
+## Setup
+
+For `django-wm` to work, you will need to include its URLs to your project's `urlpatterns`. The path route is arbitrary, but `webmention/` will be assumed throughout this documentation for simplicity.
 
 ```python
 # your_project/urls.py
@@ -45,6 +47,8 @@ Requires `url` query parameter with the value of `window.location.pathname`.
 }
 ```
 </details>
+
+[Live sample](https://beatonma.org/webmention/get/?url=/webmentions_tester/)
 
 
 ## `/webmention/dashboard/`

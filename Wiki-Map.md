@@ -5,6 +5,7 @@
 
 - [Endpoints](./Endpoints)
 - [Management Commands](./Management-Commands)
+- [Microformats](./Microformats)
 - [Middleware](./Middleware)
 - [Models](./Models)
 - [Permissions](./Permissions)

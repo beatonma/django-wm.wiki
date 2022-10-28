@@ -1,8 +1,8 @@
 `django-wm` uses a number of models to keep track of webmention-related data. This page lists the main ones that you are likely to interact with along with some of their more useful attributes.
 
 
-1. [Models](#models)
-2. [Mixins](#mixins)
+- [Models](#models)
+- [Mixins](#mixins)
 
 ## Models
 
@@ -30,7 +30,7 @@ Represents a [webmention](https://indieweb.org/Webmention) that you received fro
 
 ### MentionableMixin
 
-This should be inherited by any model that you want to be capable of sending [webmentions](https://indieweb.org/Webmention). Your model must override the `all_text()` and `get_absolute_url()` methods. If your model does not have a `slug` field you must also override the `resolve_from_url_kwargs` `@classmethod`.
+This should be inherited by any model that you want to be capable of sending [webmentions](https://indieweb.org/Webmention). Your model must override the `all_text()` and `get_absolute_url()` methods. You may also need to override the `@classmethod` `resolve_from_url_kwargs`.
 
 ```python
     # Example implementation
