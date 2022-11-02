@@ -1,11 +1,14 @@
 Sending or receiving a webmention can take some time to complete so these processes are handled in tasks which run separately from your main server process.
 
-These tasks may be handled by Celery (recommended), or by running the [`pending_mentions`](./Management-Commands#pending_mentions) management command.
+
+## Running tasks
+
+These tasks may be handled by [Celery](Guides/Getting-Started/Getting-started-with-celery), or [batch processed](Guides/Getting-Started/Getting-started-without-celery) by running the [`pending_mentions`](Management-Commands.md#pending_mentions) management command.
 
 
 ## Sending a webmention
 
-When you save your [`MentionableMixin`](./Models#mentionablemixin) model instance, `django-wm` will scan its HTML content (via its`all_text()` method) for `<a>` links.
+When you save your [`MentionableMixin`](Models-and-Mixins.md#mentionablemixin) model instance, `django-wm` will scan its HTML content (via its `get_content_html` method) for `<a>` links.
 
 For each link found, `django-wm` will:
 1. Fetch the target of the link.
@@ -22,7 +25,7 @@ For each link found, `django-wm` will:
 
 ## Receiving a webmention
 
-1. Your [webmention endpoint](Endpoints#webmention) will receive a webmention which will look something like:  
+Your [webmention endpoint](Endpoints#webmention) will receive a webmention which will look something like:  
 ```json
 {
     "target": "https://your-domain.org/your-article/",
@@ -30,7 +33,8 @@ For each link found, `django-wm` will:
 }
 ```
 
+`django-wm` will then:
 1. Check that the `target` URL points to something on our server.
 1. Fetch the source content.
 1. Check that the source content actually contains a link to the `target`.
-1. Parse the context of the `target` link in the `source` content to try and find an author's `h-card` and any microformats that describe the webmention.
+1. Parse the context of the `target` link in the `source` content to try and find an author's [`h-card`](Glossary#hcard) and any [microformat](./Microformats) tags that add context to the webmention.

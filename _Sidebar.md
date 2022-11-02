@@ -1,13 +1,15 @@
-[Home](./Home)  
-[Wiki Map](./Wiki-Map)
+[[Home]]  
+[[Glossary]]  
+[[Guides]]  
+[[Wiki-Map]]  
 
-[Endpoints](./Endpoints)  
-[Management Commands](./Management-Commands)  
-[Microformats](./Microformats)  
-[Middleware](./Middleware)  
-[Models](./Models)  
-[Permissions](./Permissions)  
-[Settings](./Settings)  
-[Tasks](./Tasks)  
-[Template Tags](./Template-Tags)  
-[URL Patterns](./URL-Patterns)  
+[[Endpoints]]  
+[[Management-Commands]]  
+[[Microformats]]  
+[[Middleware]]  
+[[Models-and-Mixins]]  
+[[Permissions]]  
+[[Settings]]  
+[[Tasks]]  
+[[Template-Tags]]  
+[[URL-Patterns]]  

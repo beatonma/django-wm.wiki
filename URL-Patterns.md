@@ -1,9 +1,10 @@
 ## Project `urlpatterns`
 
-For `django-wm` to work, you will need to include its URLs to your project's `urlpatterns`. See [endpoints](./Endpoints) for details.
+For `django-wm` to work, you will need to include its URLs to your project's `urlpatterns`. See [endpoints](Endpoints) for details.
 
 ```python
 # your_project/urls.py
+
 urlpatterns = [
     ...
     path("webmention/", include("mentions.urls")),
@@ -13,13 +14,14 @@ urlpatterns = [
 
 ## App `urlpatterns`
 
-In order to associate incoming webmentions with your [MentionableMixin](./Models#mentionablemixin) models, your `urlpatterns` will need to include some extra data. The following examples are equivalent to each other:
+In order to associate incoming webmentions with your [MentionableMixin](Models-and-Mixins.md#mentionablemixin) models, your `urlpatterns` will need to include some extra data. The following examples are equivalent to each other:
 
 
-### The succinct way
+### <a id="path-helpers"></a>The succinct way
 
 ```python
 # your_app/urls.py
+
 urlpatterns = [
     mentions_path(
         "article/<int:article_id>/",
@@ -42,6 +44,7 @@ This may be omitted if your view and model both use the same names: if your mapp
 
 ```python
 # your_app/urls.py
+
 urlpatterns = [
     path(
         "article/<int:article_id>/",
@@ -57,6 +60,7 @@ urlpatterns = [
 
 ```python
 # you_app/models.py
+
 class Article(MentionableMixin, models.Model):
     @classmethod
     def resolve_from_url_kwargs(cls, article_id: int, **url_kwargs):

@@ -1,3 +1,5 @@
+> This page describes the endpoints provided by `django-wm`. [See here](URL-Patterns) for information on setting up `urlpatterns`  metadata for your views.
+
 ## Setup
 
 For `django-wm` to work, you will need to include its URLs to your project's `urlpatterns`. The path route is arbitrary, but `webmention/` will be assumed throughout this documentation for simplicity.
@@ -16,6 +18,7 @@ This will make the following endpoints accessible.
 ## `/webmention/`
 
 If someone wants to send you a webmention, this is where they will send it. To help them find it you should enable the provided [middleware](./Middleware#webmentionsheadmiddleware) and add [`{% webmentions_endpoint %}`](./Template-Tags#webmentions_endpoint) to your templates.
+
 
 ## `/webmention/get/`
 

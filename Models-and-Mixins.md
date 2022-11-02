@@ -1,6 +1,5 @@
 `django-wm` uses a number of models to keep track of webmention-related data. This page lists the main ones that you are likely to interact with along with some of their more useful attributes.
 
-
 - [Models](#models)
 - [Mixins](#mixins)
 
@@ -8,29 +7,29 @@
 
 ### HCard
 
-A simple representation of an [h-card](http://microformats.org/wiki/h-card). Used to store basic information about the author of a [Webmention](#webmention) if available.
+A simple representation of an [h-card](Glossary#hcard). Used to store basic information, if available, about the author of a [Webmention](#webmention).
 
 
 ### OutgoingWebmentionStatus
 
-Represents a [webmention](https://indieweb.org/Webmention) that you sent elsewhere.
+Represents a [webmention](Glossary#webmention) that you sent elsewhere.
 
 
 ### SimpleMention
 
-A 'fake' [webmention](https://indieweb.org/Webmention) which you can create manually. You might want to do this if you see a link to your content on a site that does not support webmentions. May be associated with an [HCard](#hcard).
+A 'fake' [webmention](Glossary#webmention) which you can create manually. You might want to do this if you see a link to your content on a site that does not support webmentions. May be associated with an [HCard](#hcard) instance.
 
 
 ### Webmention
 
-Represents a [webmention](https://indieweb.org/Webmention) that you received from elsewhere. May be associated with an [HCard](#hcard).
+Represents a [webmention](Glossary#webmention) that you received from elsewhere. May be associated with an [HCard](#hcard) instance.
 
 
 ## Mixins
 
 ### MentionableMixin
 
-This should be inherited by any model that you want to be capable of sending [webmentions](https://indieweb.org/Webmention). Your model must override the `all_text()` and `get_absolute_url()` methods. You may also need to override the `@classmethod` `resolve_from_url_kwargs`.
+This should be inherited by any model that you want to be capable of sending [webmentions](Glossary#webmention). Your model must override the `get_content_html` and `get_absolute_url` methods. Depending on your [urlpatterns configuration](URL-Patterns), you may also need to override the `@classmethod` `resolve_from_url_kwargs`.
 
 ```python
     # Example implementation
@@ -41,7 +40,7 @@ This should be inherited by any model that you want to be capable of sending [we
 
         slug = None  # Optionally remove `slug` field inherited from `MentionableMixin`
 
-        def all_text(self) -> str:
+        def get_content_html(self) -> str:
             """Return the HTML-formatted content of your model.
 
             Any links found in this content will be treated as potential
@@ -54,7 +53,9 @@ This should be inherited by any model that you want to be capable of sending [we
 
         @classmethod
         def resolve_from_url_kwargs(cls, article_id: int, **url_kwargs) -> "Article":
-            """Use URL path parameters to resolve the correct model instance.
+            """This is not required if you use `mentions_path` in `urlpatterns`.
+            
+            Use URL path parameters to resolve the correct model instance.
 
             This method will receive the arguments defined in `urlpatterns`.
             """

@@ -2,7 +2,6 @@
 - [Webmention types](#webmention-types)
 - [Examples](#examples)
 
-
 Incoming webmentions may be annotated with [microformats](https://developer.mozilla.org/en-US/docs/Web/HTML/microformats). `django-wm` will look for these data while verifying an incoming webmention.
 
 
@@ -10,7 +9,7 @@ Incoming webmentions may be annotated with [microformats](https://developer.mozi
 
 An [`h-card`](https://microformats.org/wiki/h-card) contains data about the author of a webmention. This may be embedded within a parent [`h-entry`](https://microformats.org/wiki/h-entry) or [`h-feed`](https://microformats.org/wiki/h-feed) of the mentioning link, or it may be on its own elsewhere on the page.
 
-An `h-card` element can have many properties but `django-wm` only records a `name`, a `homepage` URL, and an `avatar` URL. None of these fields are required but at least one of `name` or `homepage` must be present in order to create an [`HCard`](./Models#hcard) model instance.
+An `h-card` element can have many properties but `django-wm` only records a `name`, a `homepage` URL, and an `avatar` URL. None of these fields are required but at least one of `name` or `homepage` must be present in order to create an [`HCard`](Models-and-Mixins.md#hcard) model instance.
 
 
 ## Webmention types
