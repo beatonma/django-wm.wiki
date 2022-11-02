@@ -37,4 +37,4 @@ python manage.py migrate
 
 
 ## `2.0`
-Version `1.x` did not include migration files which unfortunately makes upgrading from it a little tricky. If you are using any `1.x.y` version of this library, please follow [this guide](Guide_Upgrading-to-2.0.md) to upgrade without losing any webmention data.
+Version `1.x` did not include migration files which unfortunately makes upgrading from it a little tricky. If you are using any `1.x.y` version of this library, please follow [this guide](Guide_Upgrading-to-2.0) to upgrade without losing any webmention data.

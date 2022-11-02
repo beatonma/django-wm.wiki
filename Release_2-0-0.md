@@ -1,6 +1,6 @@
 ### Breaking Changes
 
-- Migrations are now included. If you are upgrading from any `1.x.x` version please follow [these instructions](Guide_Upgrading-to-2.0.md) to avoid data loss. Thanks to **@GriceTurrble for providing these instructions.
+- Migrations are now included. If you are upgrading from any `1.x.x` version please follow [these instructions](Guide_Upgrading-to-2.0) to avoid data loss. Thanks to **@GriceTurrble for providing these instructions.
 
 - `requirements.txt` `celery` version updated to `5.2.2` due to [CVE-2021-23727](https://github.com/advisories/GHSA-q4xr-rc97-m4xx). If you are upgrading from `4.x` please follow the [upgrade instructions](https://docs.celeryproject.org/en/stable/history/whatsnew-5.0.html#upgrading-from-celery-4-x) provided by Celery.
 

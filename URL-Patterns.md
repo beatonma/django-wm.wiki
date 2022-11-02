@@ -14,7 +14,7 @@ urlpatterns = [
 
 ## App `urlpatterns`
 
-In order to associate incoming webmentions with your [MentionableMixin](Models-and-Mixins.md#mentionablemixin) models, your `urlpatterns` will need to include some extra data. The following examples are equivalent to each other:
+In order to associate incoming webmentions with your [MentionableMixin](Models-and-Mixins#mentionablemixin) models, your `urlpatterns` will need to include some extra data. The following examples are equivalent to each other:
 
 
 ### <a id="path-helpers"></a>The succinct way

@@ -3,12 +3,12 @@ Sending or receiving a webmention can take some time to complete so these proces
 
 ## Running tasks
 
-These tasks may be handled by [Celery](Guide_Getting-started-with-celery.md), or [batch processed](Guide_Getting-started-without-celery.md) by running the [`pending_mentions`](Management-Commands.md#pending_mentions) management command.
+These tasks may be handled by [Celery](Guide_Getting-started-with-celery), or [batch processed](Guide_Getting-started-without-celery) by running the [`pending_mentions`](Management-Commands#pending_mentions) management command.
 
 
 ## Sending a webmention
 
-When you save your [`MentionableMixin`](Models-and-Mixins.md#mentionablemixin) model instance, `django-wm` will scan its HTML content (via its `get_content_html` method) for `<a>` links.
+When you save your [`MentionableMixin`](Models-and-Mixins#mentionablemixin) model instance, `django-wm` will scan its HTML content (via its `get_content_html` method) for `<a>` links.
 
 For each link found, `django-wm` will:
 1. Fetch the target of the link.
