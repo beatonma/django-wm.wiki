@@ -37,4 +37,4 @@ Your [webmention endpoint](Endpoints#webmention) will receive a webmention which
 1. Check that the `target` URL points to something on our server.
 1. Fetch the source content.
 1. Check that the source content actually contains a link to the `target`.
-1. Parse the context of the `target` link in the `source` content to try and find an author's [`h-card`](Glossary#hcard) and any [microformat](./Microformats) tags that add context to the webmention.
+1. Parse the context of the `target` link in the `source` content to try and find an author's [`h-card`](Glossary#hcard) and any [microformat](Microformats) tags that add context to the webmention.

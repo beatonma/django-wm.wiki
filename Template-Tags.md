@@ -1,6 +1,6 @@
 ## `{% webmentions_endpoint %}`
 
-Include this in your HTML `head` to help other websites find your [webmention endpoint](./Endpoints#webmention).
+Include this in your HTML `head` to help other websites find your [webmention endpoint](Endpoints#webmention).
 
 ```html
 {% load webmentions %}
@@ -18,7 +18,7 @@ Include this in your HTML `head` to help other websites find your [webmention en
 
 ## `{% webmentions_dashboard %}`
 
-Insert a clickable link to your [webmentions dashboard](./Endpoints#webmention-dashboard).
+Insert a clickable link to your [webmentions dashboard](Endpoints#webmention-dashboard).
 
 ```html
 {% load webmentions %}

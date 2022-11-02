@@ -2,7 +2,7 @@
 
 Celery can be used to handle Webmention processing asynchronously. This document provides instructions for setting up [`celery`](https://docs.celeryproject.org/) with [`rabbitmq`](https://www.rabbitmq.com/) in an Ubuntu-based environment.
 
-> If your project does not already use Celery, you may prefer to use [batch processing](Getting-started-without-celery.md) instead.
+> If your project does not already use Celery, you may prefer to use [batch processing](Getting-started-without-celery) instead.
 
 ```shell
 # Install django-wm with celery from PyPI.

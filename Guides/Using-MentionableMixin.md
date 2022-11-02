@@ -1,6 +1,6 @@
 ### Models
 
-Include [`MentionableMixin`](../../Models-and-Mixins.md#mentionablemixin) in the model(s) you want to support webmention functionality.
+Include [`MentionableMixin`](../Models-and-Mixins#mentionablemixin) in the model(s) you want to support webmention functionality.
 
 Any models that include the mixin must implement the `get_content_html` and `get_absolute_url` methods:
 
@@ -24,7 +24,7 @@ When you `save` your model instance, `django-wm` will submit a webmention to any
 
 ### `urlpatterns`
 
-Add `urlpatterns` metadata for any views that represent a `MentionableMixin` model instance. The `mentions_path` helper is the easiest way to do this - see [here](URL-Patterns) for details and further configuration options.
+Add `urlpatterns` metadata for any views that represent a `MentionableMixin` model instance. The `mentions_path` helper is the easiest way to do this - see [here](../URL-Patterns) for details and further configuration options.
 
 ```python
 # your_app/urls.py
@@ -44,5 +44,5 @@ urlpatterns = [
 ]
 ```
 
-This allows us to associate a received webmention to your model instance. In this example, a webmention that targets `https://yoursite.com/article/4/` will generate the query `Article.objects.get(id=4)`, and the resulting [Webmention][Models-and-Mixins#webmention] instance will have a `GenericForeignKey` linking to that `Article` instance.
+This allows us to associate a received webmention to your model instance. In this example, a webmention that targets `https://yoursite.com/article/4/` will generate the query `Article.objects.get(id=4)`, and the resulting [Webmention](../Models-and-Mixins#webmention) instance will have a `GenericForeignKey` linking to that `Article` instance.
 

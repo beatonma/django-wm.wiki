@@ -54,7 +54,7 @@ WEBMENTIONS_USER_AGENT: str = "django-wm/{mentions.__version__} (+https://mysite
 
 - `DOMAIN_NAME: str`: The name of your server. This is used to build absolute URLs to your content.
 - `INSTALLED_APPS`: Add `mentions` to the list.
-- `MIDDLEWARE`: Add [`mentions.middleware.WebmentionHeadMiddleware`](./Middleware#webmentionheadmiddleware) to the list.
+- `MIDDLEWARE`: Add [`mentions.middleware.WebmentionHeadMiddleware`](Middleware#webmentionheadmiddleware) to the list.
   - This is not strictly 'required' but it helps other servers find your endpoint.
 
 ## Optional settings
@@ -75,7 +75,7 @@ Whether received webmentions are automatically approved for public display. If `
 
 `WEBMENTIONS_DASHBOARD_PUBLIC: bool = False`
 
-Whether the [webmentions dashboard](./Endpoints#webmention-dashboard) can be accessed by anonymous users. If `False`, only users with [permission](Permissions#view_webmention_dashboard) can access it.
+Whether the [webmentions dashboard](Endpoints#webmention-dashboard) can be accessed by anonymous users. If `False`, only users with [permission](Permissions#view_webmention_dashboard) can access it.
 
 ### <a id="WEBMENTIONS_DEFAULT_URL_PARAMETER_MAPPING"></a>Default URL parameter mapping
 
@@ -83,13 +83,13 @@ Whether the [webmentions dashboard](./Endpoints#webmention-dashboard) can be acc
 
 This is used for the default implementation of `MentionableMixin.resolve_from_url_kwargs`
 
-This works the same as `model_field_mapping` argument in [URL path helper](./URL-Patterns#path-helpers) functions.
+This works the same as `model_field_mapping` argument in [URL path helper](URL-Patterns#path-helpers) functions.
 
 ### <a id="WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED"></a>Model required
 
 `WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED: bool = False`
 
-Whether an incoming webmention needs to resolve to a [model](Models-and-Mixins.md#mentionablemixin) to be accepted. If `False`, received webmentions may target any accessible page on your server.
+Whether an incoming webmention needs to resolve to a [model](Models-and-Mixins#mentionablemixin) to be accepted. If `False`, received webmentions may target any accessible page on your server.
 
 ### <a id="WEBMENTIONS_MAX_RETRIES"></a>Retry attempts
 

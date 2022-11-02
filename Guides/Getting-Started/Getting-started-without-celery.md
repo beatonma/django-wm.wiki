@@ -18,12 +18,12 @@ Run `manage.py pending_migrations` to batch-process any pending Webmentions.
 
 ### How it works
 
-[Processing a webmention](../../Tasks.md) requires a number of network calls to the other (sending/receiving) server, any of which might have errors or take a while to complete. When `celery` is disabled, incoming and outgoing Webmentions will store required data in your database so they can be processed separately.
+[Processing a webmention](../../Tasks) requires a number of network calls to the other (sending/receiving) server, any of which might have errors or take a while to complete. When `celery` is disabled, incoming and outgoing Webmentions will store required data in your database so they can be processed separately.
 
 - When you save a model that implements `MentionableMixin`, a `PendingOutgoingContent` object will be created.
 - When an incoming Webmention is received, a `PendingIncomingWebmention` object will be created.
 
-You can then batch-process these using the [`pending_mentions`](../../Management-Commands.md#pending_mentions) management command:
+You can then batch-process these using the [`pending_mentions`](../../Management-Commands#pending_mentions) management command:
 ```shell
 python manage.py pending_mentions
 ```
@@ -37,4 +37,4 @@ You may want to schedule this to run regularly via something like `cron`.
 
 # All done?
 
-Go back and follow the rest of the instructions for [django-wm](Getting-Started/Getting-started.md#project-code)
+Go back and follow the rest of the instructions for [django-wm](Getting-started#project-code)

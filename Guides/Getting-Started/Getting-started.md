@@ -20,7 +20,7 @@ PyPI: [django-wm](https://pypi.org/project/django-wm/)
 pip install django-wm[celery]
 ```
 
-Please follow [these instructions](./Getting-started-with-celery.md) to set up Celery, then come back here for the rest.
+Please follow [these instructions](Getting-started-with-celery.md) to set up Celery, then come back here for the rest.
 
 
 ### Without `celery`:
@@ -29,7 +29,7 @@ Please follow [these instructions](./Getting-started-with-celery.md) to set up C
 pip install django-wm
 ```
 
-Please follow [these instructions](./Getting-started-without-celery.md), then come back here for the rest.
+Please follow [these instructions](Getting-started-without-celery.md), then come back here for the rest.
 
 
 ## Project code
@@ -75,7 +75,7 @@ urlpatterns = [
 
 ### Models
 
-Include [`MentionableMixin`](../../Models-and-Mixins.md#mentionablemixin) in the model(s) you want to support webmention functionality.
+Include [`MentionableMixin`](../../Models-and-Mixins#mentionablemixin) in the model(s) you want to support webmention functionality.
 
 Any models that include the mixin must implement the `get_content_html` and `get_absolute_url` methods:
 
@@ -97,7 +97,7 @@ class Article(MentionableMixin, models.Model):
 
 ### App `urls.py`
 
-Add `urlpatterns` metadata for any views that represent a `MentionableMixin` model instance. The `mentions_path` helper is the easiest way to do this - see [here](URL-Patterns) for details and further configuration options.
+Add `urlpatterns` metadata for any views that represent a `MentionableMixin` model instance. The `mentions_path` helper is the easiest way to do this - see [[here|URL-Patterns]] for details and further configuration options.
 
 ```python
 # your_app/urls.py
