@@ -1,3 +1,3 @@
-- [Guide_Getting-started](Guide_Getting-started)
+- [Getting started](Guide_Getting-started)
 - [[Upgrading]]
 - [Using `MentionableMixin`](Guide_Using-MentionableMixin)
