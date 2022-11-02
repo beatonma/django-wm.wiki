@@ -1,6 +1,6 @@
 [[Home]]  
 [[Glossary]]  
-[Guides](Guides.md)  
+[[Guides]]  
 
 [[Endpoints]]  
 [[Management Commands|Management-Commands]]  
@@ -8,7 +8,7 @@
 [[Middleware]]  
 [[Models and Mixins|Models-and-Mixins]]  
 [[Permissions]]  
-[Releases](Releases.md)  
+[[Releases]]  
 [[Settings]]  
 [[Tasks]]  
 [[Template Tags|Template-Tags]]  
