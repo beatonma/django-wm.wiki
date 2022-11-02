@@ -20,7 +20,7 @@ PyPI: [django-wm](https://pypi.org/project/django-wm/)
 pip install django-wm[celery]
 ```
 
-Please follow [these instructions](Getting-started-with-celery.md) to set up Celery, then come back here for the rest.
+Please follow [these instructions](Guide_Getting-started-with-celery) to set up Celery, then come back here for the rest.
 
 
 ### Without `celery`:
@@ -29,7 +29,7 @@ Please follow [these instructions](Getting-started-with-celery.md) to set up Cel
 pip install django-wm
 ```
 
-Please follow [these instructions](Getting-started-without-celery.md), then come back here for the rest.
+Please follow [these instructions](Guide_Getting-started-without-celery), then come back here for the rest.
 
 
 ## Project code
@@ -53,7 +53,7 @@ INSTALLED_APPS = [
 ]
     ```
 
-- Add [`mentions.middleware.WebmentionHeadMiddleware`](../../Middleware#webmentionheadmiddleware) to `MIDDLEWARE`:
+- Add [`mentions.middleware.WebmentionHeadMiddleware`](Middleware#webmentionheadmiddleware) to `MIDDLEWARE`:
     ```python
 MIDDLEWARE = [
         ...
@@ -75,7 +75,7 @@ urlpatterns = [
 
 ### Models
 
-Include [`MentionableMixin`](../../Models-and-Mixins#mentionablemixin) in the model(s) you want to support webmention functionality.
+Include [`MentionableMixin`](Models-and-Mixins#mentionablemixin) in the model(s) you want to support webmention functionality.
 
 Any models that include the mixin must implement the `get_content_html` and `get_absolute_url` methods:
 

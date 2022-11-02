@@ -1,7 +1,7 @@
 Welcome to the `django-wm` wiki!
 
 - [What is `django-wm`?](#what-is-django-wm)
-- [Getting started](_Guides/Getting-Started/Getting-started.md)
+- [Getting started](Guide_Getting-started.md)
 - [[Upgrading]]
 
 ## What is `django-wm`?

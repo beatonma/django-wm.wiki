@@ -1,8 +1,8 @@
 Major version releases have breaking changes which may require you to action. These changes are described below. See [[Releases]] for a complete changelog for each release.
 
-- [`4.0`](#4-0)
-- [`3.0`](#3-0)
-- [`2.0`](#2-0)
+- [`4.0`](#40)
+- [`3.0`](#30)
+- [`2.0`](#20)
 
 Remember to update your migrations after updating `django-wm` .
 
@@ -37,4 +37,4 @@ python manage.py migrate
 
 
 ## `2.0`
-Version `1.x` did not include migration files which unfortunately makes upgrading from it a little tricky. If you are using any `1.x.y` version of this library, please follow [this guide](_Guides/Upgrading/Upgrading-to-2.0.md) to upgrade without losing any webmention data.
+Version `1.x` did not include migration files which unfortunately makes upgrading from it a little tricky. If you are using any `1.x.y` version of this library, please follow [this guide](Guide_Upgrading-to-2.0.md) to upgrade without losing any webmention data.

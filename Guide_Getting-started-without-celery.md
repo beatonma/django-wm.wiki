@@ -37,4 +37,4 @@ You may want to schedule this to run regularly via something like `cron`.
 
 # All done?
 
-Go back and follow the rest of the instructions for [django-wm](Getting-started.md#project-code)
+Go back and follow the rest of the instructions for [django-wm](Guide_Getting-started.md#project-code)
