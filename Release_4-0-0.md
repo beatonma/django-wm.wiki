@@ -22,7 +22,7 @@
   - Removes the need to implement `resolve_from_url_kwargs` on your MentionableMixin implementation.
 
 - Added user agent header to all network requests.
-  - Customisable via `settings.WEBMENTIONS_USER_AGENT`.
+  - Customisable via `settings.WEBMENTIONS_USER_AGENT: str`.
 
 - Support for [Wagtail](https://wagtail.org/).
   - `Page` models should implement `MentionableMixin` as usual.
