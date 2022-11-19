@@ -37,6 +37,7 @@ MIDDLEWARE = [
 """
 Optional
 """
+WEBMENTIONS_ALLOW_OUTGOING_DEFAULT: bool = False
 WEBMENTIONS_ALLOW_SELF_MENTIONS: bool = True
 WEBMENTIONS_AUTO_APPROVE: bool = False
 WEBMENTIONS_DASHBOARD_PUBLIC: bool = False
@@ -58,6 +59,12 @@ WEBMENTIONS_USER_AGENT: str = "django-wm/{mentions.__version__} (+https://mysite
   - This is not strictly 'required' but it helps other servers find your endpoint.
 
 ## Optional settings
+
+### <a id="WEBMENTIONS_ALLOW_OUTGOING_DEFAULT"></a>Allow outgoing default
+
+`WEBMENTIONS_ALLOW_OUTGOING_DEFAULT: bool = False`
+
+Sets the default value of `allow_outgoing_webmentions` on your `MentionableMixin` implementations.
 
 ### <a id="WEBMENTIONS_ALLOW_SELF_MENTIONS"></a>Allow self-mentions
 
