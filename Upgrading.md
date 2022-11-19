@@ -26,6 +26,7 @@ python manage.py migrate
             return cls.objects.get(slug=slug)
     ```
   - Deprecated method `all_text`, replaced by `get_content_html`. Overriding `all_text` still works for now but will log a warning asking you to rename the method.
+  - `allow_outgoing_webmentions` default now configurable via `settings.WEBMENTIONS_ALLOW_OUTGOING_DEFAULT`. This change requires you to run `makemigrations` to update your existing models.
 
 - Moved template files to `mentions` sub-directory. If you have custom overrides of these templates in your root `templates/` directory please move them to `templates/mentions/`.
 
