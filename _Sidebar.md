@@ -14,3 +14,4 @@
 [[Template Tags|Template-Tags]]  
 [[Upgrading]]  
 [[URL Patterns|URL-Patterns]]  
+[[Wagtail]]
