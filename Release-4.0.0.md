@@ -25,7 +25,7 @@ class MyModel(MentionableMixin, models.Model):
 
 - Moved template files to `mentions` sub-directory. If you have custom overrides of these templates in your root `templates/` directory please move them to `templates/mentions/`.
 - Admin-facing strings are now translatable.
-- #Fix: Relative URLs in `h-card` homepage or avatar are now resolved to absolute URLs.
+- Fix: Relative URLs in `h-card` homepage or avatar are now resolved to absolute URLs.
 
 
 ## New stuff
