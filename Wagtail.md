@@ -130,3 +130,25 @@ def post_by_date_slug_regex_with_unnamed_groups(self, request, year, month, slug
     )
     return page.serve(request)
 ```
+
+
+### A little bit of magic
+You may notice that the examples above each define the same query twice, albeit in slightly different formats.
+If that bothers you, try adding `autopage=True` to your decorator like so:
+```python
+@mentions_wagtail_path(  
+    "<int:year>/<int:month>/<int:day>/",  
+    model_class=MentionablePage,  
+    model_filter_map={  
+        "year": "date__year",  
+        "month": "date__month",  
+        "day": "date__day",  
+    },  
+    autopage=True,
+)  
+def post_by_date(self, request, page):  
+    return page.serve(request)
+```
+The decorator will resolve the page using the given filters and pass it to your view function. This works with `mentions_wagtail_re_path` too, using named or unnamed groups.
+
+This won't be suitable for every usecase but if your views are as simple as these examples then it can help to keep things tidy.
