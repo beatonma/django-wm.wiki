@@ -36,7 +36,7 @@ urlpatterns = [
         "article/<int:article_id>/",
         ArticleView.as_view(),
         model_class=Article,
-        model_field_mapping={
+        model_filter_map={
             "article_id": "id",
         },
         name="article",

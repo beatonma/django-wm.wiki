@@ -90,7 +90,7 @@ Whether the [webmentions dashboard](Endpoints#webmention-dashboard) can be acces
 
 This is used for the default implementation of `MentionableMixin.resolve_from_url_kwargs`
 
-This works the same as `model_field_mapping` argument in [URL path helper](URL-Patterns#path-helpers) functions.
+This works the same as `model_filter_map` argument in [URL path helper](URL-Patterns#path-helpers) functions.
 
 ### <a id="WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED"></a>Model required
 

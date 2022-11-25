@@ -104,12 +104,12 @@ Add `urlpatterns` metadata for any views that represent a `MentionableMixin` mod
 
 from mentions.helpers import mentions_path
 
-​￼urlpatterns = [
-    ​￼mentions_path(
+urlpatterns = [
+    mentions_path(
         "article/<int:article_id>/",
         ArticleView.as_view(),
         model_class=Article,
-        ​￼model_field_mapping={
+        model_filter_map={
             "article_id": "id",
         },
         name="article",

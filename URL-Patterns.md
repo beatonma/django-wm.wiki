@@ -27,7 +27,7 @@ urlpatterns = [
         "article/<int:article_id>/",
         ArticleView.as_view(),
         model_class=Article,
-        model_field_mapping={
+        model_filter_map={
             "article_id": "id",
         },
         name="article",
@@ -35,7 +35,7 @@ urlpatterns = [
 ]
 ```
 
-Here, `model_field_mapping` is used to translate the captured kwarg `article_id` to the model field lookup `id`. This will generate a query of the form `Article.objects.get(id=kwargs.get("article_id"))`.
+Here, `model_filter_map` is used to translate the captured kwarg `article_id` to the model field lookup `id`. This will generate a query of the form `Article.objects.get(id=kwargs.get("article_id"))`.
 
 This may be omitted if your view and model both use the same names: if your mapping would be `{"id": "id"}` you don't have to include it.
 
