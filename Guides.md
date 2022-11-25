@@ -1,3 +1,4 @@
 - [Getting started](Guide_Getting-started)
 - [[Upgrading]]
 - [Using `MentionableMixin`](Guide_Using-MentionableMixin)
+- [[Wagtail|Wagtail]]
