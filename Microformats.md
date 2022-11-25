@@ -17,7 +17,7 @@ An `h-card` element can have many properties but `django-wm` only records a `nam
 A link may be tagged with, or embedded within an [`h-cite`](https://microformats.org/wiki/h-cite) tagged with, any of the following:
 
 | Type | Microformat/CSS class | Serialized |
-|----|--
+|----|----|----|
 | **Default** | - | `webmention ` |
 | Bookmark | `u-bookmark-of` | `bookmark` |
 | Like | `u-like-of` | `like` |
