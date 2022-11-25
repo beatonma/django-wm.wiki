@@ -1,5 +1,3 @@
-# 4.0.0
-
 > **This update alters fields on `MentionableMixin` so you will need to run `makemigrations` and `migrate` after upgrading!**
 
 > Wiki pages are now [live](https://github.com/beatonma/django-wm/wiki/)! These will be kept up-to-date going forwards but may not be useful for pre-4.0 versions.
