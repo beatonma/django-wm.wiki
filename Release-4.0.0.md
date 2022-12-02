@@ -35,7 +35,7 @@ Added `urlpatterns` helper functions `mentions_path`, `mentions_re_path` for (ho
 
 
 ### Wagtail support
-See the [wiki](https://github.com/beatonma/django-wm/wiki/Wagtail) for setup instructions: tl;dr.
+See the [wiki](https://github.com/beatonma/django-wm/wiki/Wagtail) for setup instructions. tl;dr:
 - `Page` models should implement `MentionableMixin` as usual.
 - `RoutablePageMixin` should use the new `@mentions_wagtail_path`, `@mentions_wagtail_re_path` decorators in place of the Wagtail equivalents `@path`, `@re_path`.
 
