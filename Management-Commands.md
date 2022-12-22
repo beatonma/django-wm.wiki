@@ -12,3 +12,12 @@ Otherwise, uou will need to run this command regularly to allow webmentions to b
 # Run every hour at 27 minutes past.
 27 * * * * /path/to/python /path/to/project/manage.py mentions_pending
 ```
+
+
+## `mentions_reverify`
+
+`python manage.py mentions_reverify [filters ...] [--all]`
+
+Reprocess any received [[Models-and-Mixins#Webmention|Webmentions]]  to check if they are still 'live' or have changed.
+
+Accepts a space-separated list of `field=value` queryset filters, or `--all` to reprocess all Webmention instances.
