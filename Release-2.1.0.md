@@ -3,7 +3,7 @@
   - `celery` does not need to be installed  
   - New models `PendingIncomingWebmention` and `PendingOutgoingContent` are created to store the required   
     data for later batch-processing.  
-  - New management command: `manage.py pending_mentions` can be used to process these data.  
+  - New management command: `manage.py mentions_pending` can be used to process these data.  
   
   
 - `/get` endpoint:  

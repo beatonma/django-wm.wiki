@@ -23,16 +23,16 @@ Run `manage.py pending_migrations` to batch-process any pending Webmentions.
 - When you save a model that implements `MentionableMixin`, a `PendingOutgoingContent` object will be created.
 - When an incoming Webmention is received, a `PendingIncomingWebmention` object will be created.
 
-You can then batch-process these using the [`pending_mentions`](Management-Commands#pending_mentions) management command:
+You can then batch-process these using the [`mentions_pending`](Management-Commands#mentions_pending) management command:
 ```shell
-python manage.py pending_mentions
+python manage.py mentions_pending
 ```
 
 You may want to schedule this to run regularly via something like `cron`.
 
 ```cron
 # Run every hour at 27 minutes past.
-27 * * * * /path/to/python /path/to/project/manage.py pending_mentions
+27 * * * * /path/to/python /path/to/project/manage.py mentions_pending
 ```
 
 # All done?

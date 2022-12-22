@@ -3,7 +3,7 @@ Sending or receiving a webmention can take some time to complete so these proces
 
 ## Running tasks
 
-These tasks may be handled by [Celery](Guide_Getting-started-with-celery), or [batch processed](Guide_Getting-started-without-celery) by running the [`pending_mentions`](Management-Commands#pending_mentions) management command.
+These tasks may be handled by [Celery](Guide_Getting-started-with-celery), or [batch processed](Guide_Getting-started-without-celery) by running the [`mentions_pending`](Management-Commands#mentions_pending) management command.
 
 
 ## Sending a webmention

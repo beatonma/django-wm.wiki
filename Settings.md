@@ -126,7 +126,7 @@ May be either `https` or `http`. It should be `https`. This is used along with `
 
 `WEBMENTIONS_USE_CELERY: bool = True`
 
-Whether to use [Celery](https://docs.celeryq.dev/en/stable/) for processing webmentions. If `False`, you will need to run `python manage.py pending_mentions` to process webmentions.
+Whether to use [Celery](https://docs.celeryq.dev/en/stable/) for processing webmentions. If `False`, you will need to run `python manage.py mentions_pending` to process webmentions.
 
 
 ## Alternative formatting
