@@ -18,6 +18,6 @@ Otherwise, uou will need to run this command regularly to allow webmentions to b
 
 `python manage.py mentions_reverify [filters ...] [--all]`
 
-Reprocess any received [[Models-and-Mixins#Webmention|Webmentions]]  to check if they are still 'live' or have changed.
+Reprocess any received [`Webmentions`](Models-and-Mixins#webmention) to check if they are still 'live' or have changed.
 
 Accepts a space-separated list of `field=value` queryset filters, or `--all` to reprocess all Webmention instances.
