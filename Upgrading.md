@@ -1,4 +1,4 @@
-Major version releases have breaking changes which may require you to action. These changes are described below. See [[Releases]] for a complete changelog for each release.
+Major version releases have breaking changes which may require you to alter your configuration. These changes are described below. See [[Releases]] for a complete changelog for each release.
 
 - [`4.0`](#40)
 - [`3.0`](#30)

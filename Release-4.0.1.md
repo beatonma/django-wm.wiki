@@ -1,5 +1,3 @@
-Release: 2022-12-22
-
 ### Wagtail
 - Now compatible with `Wagtail>=3.0.3` (previously `>=4.0`).
   - `mentions_wagtail_path` still requires `>=4.0`: use `mentions_wagtail_route` or `mentions_wagtail_re_path` otherwise.
