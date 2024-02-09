@@ -201,6 +201,7 @@ Value used in HTTP `User-Agent` header when making network requests.
 
 `WEBMENTIONS_DOMAINS_INCOMING_ALLOW: Iterable[str] = None`  
 
+> [!WARNING]
 > Mutually exclusive with `WEBMENTIONS_DOMAINS_INCOMING_DENY`.
 
 Only accept incoming webmentions from domains included in the given list.
@@ -209,6 +210,7 @@ Only accept incoming webmentions from domains included in the given list.
 
 `WEBMENTIONS_DOMAINS_INCOMING_DENY: Iterable[str] = None`  
 
+> [!WARNING]
 > Mutually exclusive with `WEBMENTIONS_DOMAINS_INCOMING_ALLOW`.
 
 Ignore any webmentions received from domains in the given list.
@@ -217,6 +219,7 @@ Ignore any webmentions received from domains in the given list.
 
 `WEBMENTIONS_DOMAINS_OUTGOING_ALLOW: Iterable[str] = None`  
 
+> [!WARNING]
 > Mutually exclusive with `WEBMENTIONS_DOMAINS_OUTGOING_DENY`.
 
 Only attempt to submit webmentions to domains in the given list.
@@ -225,6 +228,7 @@ Only attempt to submit webmentions to domains in the given list.
 
 `WEBMENTIONS_DOMAINS_OUTGOING_DENY: Iterable[str] = None`  
 
+> [!WARNING]
 > Mutually exclusive with `WEBMENTIONS_DOMAINS_OUTGOING_ALLOW`.
 
 Never attempt to submit webmentions to domains in the given list.
