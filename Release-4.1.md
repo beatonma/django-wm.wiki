@@ -1,4 +1,5 @@
-> `migrate` required for new fields.  
+> [!WARNING]
+> `python manage.py migrate` required for new fields.  
   
 - Added `Webmention.has_been_read: bool` field.  
   - New context processor `mentions.context_processors.unread_webmentions` adds `unread_webmentions` field to template context, containing the queryset of unread Webmention objects.
