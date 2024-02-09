@@ -4,23 +4,23 @@
 - [Alternative formatting](#alternative-formatting)
 - [Required settings](#required-settings)
 - [Optional settings](#optional-settings)
-	- [`WEBMENTIONS_ALLOW_OUTGOING_DEFAULT`](#allow-outgoing-default)
-	- [`WEBMENTIONS_ALLOW_SELF_MENTIONS`](#allow-self-mentions)
-	- [`WEBMENTIONS_AUTO_APPROVE`](#auto-approve)
-	- [`WEBMENTIONS_DASHBOARD_PUBLIC`](#public-dashboard-view)
-	- [`WEBMENTIONS_DEFAULT_URL_PARAMETER_MAPPING`](#default-url-parameter-mapping)
-	- [`WEBMENTIONS_DOMAINS_INCOMING_ALLOW`](#domain-filtering-incoming-allow-list)
-	- [`WEBMENTIONS_DOMAINS_INCOMING_DENY`](#domain-filtering-incoming-deny-list)
-	- [`WEBMENTIONS_DOMAINS_OUTGOING_ALLOW`](#domain-filtering-outgoing-allow-list)
-	- [`WEBMENTIONS_DOMAINS_OUTGOING_DENY`](#domain-filtering-outgoing-deny-list)
-	- [`WEBMENTIONS_DOMAINS_OUTGOING_OVERRIDE_TAG`](#domain-filtering-outgoing-override-tag)
-	- [`WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED`](#model-required)
-	- [`WEBMENTIONS_MAX_RETRIES`](#retry-attempts)
-	- [`WEBMENTIONS_RETRY_INTERVAL`](#retry-interval)
-	- [`WEBMENTIONS_TIMEOUT`](#network-timeout)
-	- [`WEBMENTIONS_URL_SCHEME`](#url-scheme)
-	- [`WEBMENTIONS_USE_CELERY`](#use-celery)
-	- [`WEBMENTIONS_USER_AGENT`](#user-agent)
+	- [`WEBMENTIONS_ALLOW_OUTGOING_DEFAULT`](#WEBMENTIONS_ALLOW_OUTGOING_DEFAULT)
+	- [`WEBMENTIONS_ALLOW_SELF_MENTIONS`](#WEBMENTIONS_ALLOW_SELF_MENTIONS)
+	- [`WEBMENTIONS_AUTO_APPROVE`](#WEBMENTIONS_AUTO_APPROVE)
+	- [`WEBMENTIONS_DASHBOARD_PUBLIC`](#WEBMENTIONS_DASHBOARD_PUBLIC)
+	- [`WEBMENTIONS_DEFAULT_URL_PARAMETER_MAPPING`](#WEBMENTIONS_DEFAULT_URL_PARAMETER_MAPPING)
+	- [`WEBMENTIONS_DOMAINS_INCOMING_ALLOW`](#WEBMENTIONS_DOMAINS_INCOMING_ALLOW)
+	- [`WEBMENTIONS_DOMAINS_INCOMING_DENY`](#WEBMENTIONS_DOMAINS_INCOMING_DENY)
+	- [`WEBMENTIONS_DOMAINS_OUTGOING_ALLOW`](#WEBMENTIONS_DOMAINS_OUTGOING_ALLOW)
+	- [`WEBMENTIONS_DOMAINS_OUTGOING_DENY`](#WEBMENTIONS_DOMAINS_OUTGOING_DENY)
+	- [`WEBMENTIONS_DOMAINS_OUTGOING_OVERRIDE_TAG`](#WEBMENTIONS_DOMAINS_OUTGOING_OVERRIDE_TAG)
+	- [`WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED`](#WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED)
+	- [`WEBMENTIONS_MAX_RETRIES`](#WEBMENTIONS_MAX_RETRIES)
+	- [`WEBMENTIONS_RETRY_INTERVAL`](#WEBMENTIONS_RETRY_INTERVAL)
+	- [`WEBMENTIONS_TIMEOUT`](#WEBMENTIONS_TIMEOUT)
+	- [`WEBMENTIONS_URL_SCHEME`](#WEBMENTIONS_URL_SCHEME)
+	- [`WEBMENTIONS_USE_CELERY`](#WEBMENTIONS_USE_CELERY)
+	- [`WEBMENTIONS_USER_AGENT`](#WEBMENTIONS_USER_AGENT)
 
 ## Example
 
@@ -130,11 +130,15 @@ WEBMENTIONS = {
 
 Sets the default value of `allow_outgoing_webmentions` on your `MentionableMixin` implementations.
 
+----
+
 ### <a id="WEBMENTIONS_ALLOW_SELF_MENTIONS"></a>Allow self-mentions
 
 `WEBMENTIONS_ALLOW_SELF_MENTIONS: bool = True`
 
 Whether to send webmentions to content on your own server.
+
+----
 
 ### <a id="WEBMENTIONS_AUTO_APPROVE"></a>Auto-approve
 
@@ -142,11 +146,15 @@ Whether to send webmentions to content on your own server.
 
 Whether received webmentions are automatically approved for public display. If `False`, received webmentions will be hidden from view until manually approved.
 
+----
+
 ### <a id="WEBMENTIONS_DASHBOARD_PUBLIC"></a>Public Dashboard View
 
 `WEBMENTIONS_DASHBOARD_PUBLIC: bool = False`
 
 Whether the [webmentions dashboard](Endpoints#webmention-dashboard) can be accessed by anonymous users. If `False`, only users with [permission](Permissions#view_webmention_dashboard) can access it.
+
+----
 
 ### <a id="WEBMENTIONS_DEFAULT_URL_PARAMETER_MAPPING"></a>Default URL parameter mapping
 
@@ -156,84 +164,53 @@ This is used for the default implementation of `MentionableMixin.resolve_from_ur
 
 This works the same as `model_filter_map` argument in [URL path helper](URL-Patterns#path-helpers) functions.
 
-### <a id="WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED"></a>Model required
+----
 
-`WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED: bool = False`
-
-Whether an incoming webmention needs to resolve to a [model](Models-and-Mixins#mentionablemixin) to be accepted. If `False`, received webmentions may target any accessible page on your server.
-
-### <a id="WEBMENTIONS_MAX_RETRIES"></a>Retry attempts
-
-`WEBMENTIONS_MAX_RETRIES: int = 5`
-
-Maximmum number of times to retry processing of a webmention.
-
-### <a id="WEBMENTIONS_RETRY_INTERVAL"></a>Retry interval
-
-`WEBMENTIONS_RETRY_INTERVAL: int = 600`
-
-Minimum time in seconds to wait before trying to reprocess a webmention after a failed attempt.
-
-### <a id="WEBMENTIONS_TIMEOUT"></a>Network timeout
-
-`WEBMENTIONS_TIMEOUT: float = 10`
-
-Maximum time in seconds to wait for network calls to complete.
-
-### <a id="WEBMENTIONS_URL_SCHEME"></a>URL scheme
-
-`WEBMENTIONS_URL_SCHEME: str = "https"`
-
-May be either `https` or `http`. It should be `https`. This is used along with `DOMAIN_NAME` to build absolute URLs to your content.
-
-### <a id="WEBMENTIONS_USE_CELERY"></a>Use Celery
-
-`WEBMENTIONS_USE_CELERY: bool = True`
-
-Whether to use [Celery](https://docs.celeryq.dev/en/stable/) for processing webmentions. If `False`, you will need to run `python manage.py mentions_pending` to process webmentions.
-
-### User agent
-`WEBMENTIONS_USER_AGENT: str = f"django-wm/{mentions.__version__} (+{mentions.__url__})"`
-
-Value used in HTTP `User-Agent` header when making network requests.
-
-### Domain filtering: incoming allow list
-
-`WEBMENTIONS_DOMAINS_INCOMING_ALLOW: Iterable[str] = None`  
+### <a id="WEBMENTIONS_DOMAINS_INCOMING_ALLOW"></a>Domain filtering: incoming allow list
 
 > [!WARNING]
 > Mutually exclusive with `WEBMENTIONS_DOMAINS_INCOMING_DENY`.
 
-Only accept incoming webmentions from domains included in the given list.
+`WEBMENTIONS_DOMAINS_INCOMING_ALLOW: Iterable[str] = None`
 
-### Domain filtering: incoming deny list
+Only accept incoming webmentions from domains included in the given list. See [accepted formats](#domain-allowdeny-formats).
 
-`WEBMENTIONS_DOMAINS_INCOMING_DENY: Iterable[str] = None`  
+----
+
+### <a id="WEBMENTIONS_DOMAINS_INCOMING_DENY"></a>Domain filtering: incoming deny list
 
 > [!WARNING]
 > Mutually exclusive with `WEBMENTIONS_DOMAINS_INCOMING_ALLOW`.
 
-Ignore any webmentions received from domains in the given list.
+`WEBMENTIONS_DOMAINS_INCOMING_DENY: Iterable[str] = None`
 
-### Domain filtering: outgoing allow list
+Ignore any webmentions received from domains in the given list. See [accepted formats](#domain-allowdeny-formats).
 
-`WEBMENTIONS_DOMAINS_OUTGOING_ALLOW: Iterable[str] = None`  
+----
+
+### <a id="WEBMENTIONS_DOMAINS_OUTGOING_ALLOW"></a>Domain filtering: outgoing allow list
 
 > [!WARNING]
 > Mutually exclusive with `WEBMENTIONS_DOMAINS_OUTGOING_DENY`.
 
-Only attempt to submit webmentions to domains in the given list.
+`WEBMENTIONS_DOMAINS_OUTGOING_ALLOW: Iterable[str] = None`
 
-### Domain filtering: outgoing deny list
+Only attempt to submit webmentions to domains in the given list. See [accepted formats](#domain-allowdeny-formats).
 
-`WEBMENTIONS_DOMAINS_OUTGOING_DENY: Iterable[str] = None`  
+----
+
+### <a id="WEBMENTIONS_DOMAINS_OUTGOING_DENY"></a>Domain filtering: outgoing deny list
 
 > [!WARNING]
 > Mutually exclusive with `WEBMENTIONS_DOMAINS_OUTGOING_ALLOW`.
 
-Never attempt to submit webmentions to domains in the given list.
+`WEBMENTIONS_DOMAINS_OUTGOING_DENY: Iterable[str] = None`
 
-### Domain filtering: outgoing override tag
+Never attempt to submit webmentions to domains in the given list. See [accepted formats](#domain-allowdeny-formats).
+
+----
+
+### <a id="WEBMENTIONS_DOMAINS_OUTGOING_OVERRIDE_TAG"></a>Domain filtering: outgoing override tag
 
 `WEBMENTIONS_DOMAINS_OUTGOING_OVERRIDE_TAG: str = None`
 
@@ -243,3 +220,75 @@ May be applied as:
   - a class `<a class="my-override-string" …>`.  
   - a data attribute `<a data-my-override-string …>`.  
   - a custom attribute `<a my-override-string …>`.
+
+----
+
+### <a id="WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED"></a>Model required
+
+`WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED: bool = False`
+
+Whether an incoming webmention needs to resolve to a [model](Models-and-Mixins#mentionablemixin) to be accepted. If `False`, received webmentions may target any accessible page on your server.
+
+----
+
+### <a id="WEBMENTIONS_MAX_RETRIES"></a>Retry attempts
+
+`WEBMENTIONS_MAX_RETRIES: int = 5`
+
+Maximmum number of times to retry processing of a webmention.
+
+----
+
+### <a id="WEBMENTIONS_RETRY_INTERVAL"></a>Retry interval
+
+`WEBMENTIONS_RETRY_INTERVAL: int = 600`
+
+Minimum time in seconds to wait before trying to reprocess a webmention after a failed attempt.
+
+----
+
+### <a id="WEBMENTIONS_TIMEOUT"></a>Network timeout
+
+`WEBMENTIONS_TIMEOUT: float = 10`
+
+Maximum time in seconds to wait for network calls to complete.
+
+----
+
+### <a id="WEBMENTIONS_URL_SCHEME"></a>URL scheme
+
+`WEBMENTIONS_URL_SCHEME: str = "https"`
+
+May be either `https` or `http`. It should be `https`. This is used along with `DOMAIN_NAME` to build absolute URLs to your content.
+
+----
+
+### <a id="WEBMENTIONS_USE_CELERY"></a>Use Celery
+
+`WEBMENTIONS_USE_CELERY: bool = True`
+
+Whether to use [Celery](https://docs.celeryq.dev/en/stable/) for processing webmentions. If `False`, you will need to run `python manage.py mentions_pending` to process webmentions.
+
+----
+
+### <a id="WEBMENTIONS_USER_AGENT"></a>User agent
+`WEBMENTIONS_USER_AGENT: str = f"django-wm/{mentions.__version__} (+{mentions.__url__})"`
+
+Value used in HTTP `User-Agent` header when making network requests.
+
+----
+
+## Notes
+
+### Domain allow/deny formats
+
+The settings [`WEBMENTIONS_DOMAINS_INCOMING_ALLOW`](#WEBMENTIONS_DOMAINS_INCOMING_ALLOW), [`WEBMENTIONS_DOMAINS_INCOMING_DENY`](#WEBMENTIONS_DOMAINS_INCOMING_DENY), [`WEBMENTIONS_DOMAINS_OUTGOING_ALLOW`](#WEBMENTIONS_DOMAINS_OUTGOING_ALLOW), [`WEBMENTIONS_DOMAINS_OUTGOING_DENY`](#WEBMENTIONS_DOMAINS_OUTGOING_DENY) each accept a list of domains.
+
+Domains with `*.` prefix will also match subdomains.
+
+| Domain                                             | Matches                                                             |
+|----------------------------------------------------|---------------------------------------------------------------------|
+| `example.org`                                      | `example.org`                                                       |
+| `*.example.org`                                    | `example.org`<br/>`sub.example.org`<br/>`sub.sub.example.org`<br/>… |
+| `*.org`                                            | `example.org`<br/>`anything.org`<br/>`sub.anything.org`<br/>…       |
+| `*`<br/>`*.*.org`<br/>`www.*.org`<br/>`anything.*` | **Invalid** - matches nothing!                                      |
