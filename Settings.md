@@ -1,9 +1,26 @@
 `django-wm` can be customised via your project's `settings` module.
 
 - [Example `settings.py`](#example)
+- [Alternative formatting](#alternative-formatting)
 - [Required settings](#required-settings)
 - [Optional settings](#optional-settings)
-- [Alternative formatting](#alternative-formatting)
+	- [`WEBMENTIONS_ALLOW_OUTGOING_DEFAULT`](#allow-outgoing-default)
+	- [`WEBMENTIONS_ALLOW_SELF_MENTIONS`](#allow-self-mentions)
+	- [`WEBMENTIONS_AUTO_APPROVE`](#auto-approve)
+	- [`WEBMENTIONS_DASHBOARD_PUBLIC`](#public-dashboard-view)
+	- [`WEBMENTIONS_DEFAULT_URL_PARAMETER_MAPPING`](#default-url-parameter-mapping)
+	- [`WEBMENTIONS_DOMAINS_INCOMING_ALLOW`](#domain-filtering-incoming-allow-list)
+	- [`WEBMENTIONS_DOMAINS_INCOMING_DENY`](#domain-filtering-incoming-deny-list)
+	- [`WEBMENTIONS_DOMAINS_OUTGOING_ALLOW`](#domain-filtering-outgoing-allow-list)
+	- [`WEBMENTIONS_DOMAINS_OUTGOING_DENY`](#domain-filtering-outgoing-deny-list)
+	- [`WEBMENTIONS_DOMAINS_OUTGOING_OVERRIDE_TAG`](#domain-filtering-outgoing-override-tag)
+	- [`WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED`](#model-required)
+	- [`WEBMENTIONS_MAX_RETRIES`](#retry-attempts)
+	- [`WEBMENTIONS_RETRY_INTERVAL`](#retry-interval)
+	- [`WEBMENTIONS_TIMEOUT`](#timeout)
+	- [`WEBMENTIONS_URL_SCHEME`](#url-scheme)
+	- [`WEBMENTIONS_USE_CELERY`](#use-celery)
+	- [`WEBMENTIONS_USER_AGENT`](#user-agent)
 
 ## Example
 
@@ -49,6 +66,53 @@ WEBMENTIONS_TIMEOUT: float = 10
 WEBMENTIONS_URL_SCHEME: str = "https"
 WEBMENTIONS_USE_CELERY: bool = True
 WEBMENTIONS_USER_AGENT: str = "django-wm/{mentions.__version__} (+https://mysite.org)"
+
+
+# Either of these options may be set, but not both.
+WEBMENTIONS_DOMAINS_INCOMING_ALLOW: Iterable[str] = {
+  "my-best-friend.org",
+  "*.my-friends.org",  # Subdomain wildcard
+}
+WEBMENTIONS_DOMAINS_INCOMING_DENY: Iterable[str] = {
+  "my-worst-enemy.org",
+  "*.my-enemies.org",  # Subdomain wildcard
+}
+
+# Either of these options may be set, but not both.
+WEBMENTIONS_DOMAINS_OUTGOING_ALLOW: Iterable[str] = {
+  "my-best-friend.org",
+  "*.my-friends.org",  # Subdomain wildcard
+}
+WEBMENTIONS_DOMAINS_OUTGOING_DENY: Iterable[str] = {
+  "my-worst-enemy.org",
+  "*.my-enemies.org",  # Subdomain wildcard
+}
+
+WEBMENTIONS_DOMAINS_OUTGOING_OVERRIDE: str = "wm-override"
+```
+
+## Alternative formatting
+
+If you prefer, you may define a `WEBMENTIONS` object to contain your chosen settings.
+
+**Warning** You can only use one format so pick one and stick with it. If you define a `WEBMENTIONS` object, individual `WEBMENTIONS_...` settings will be ignored.
+
+These are equivalent:
+
+```python
+# settings.py
+WEBMENTIONS_DEFAULT_URL_PARAMETER_MAPPING: dict = {"object_id": "id"}
+WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED: bool = True
+WEBMENTIONS_TIMEOUT: float = 10
+```
+
+```python
+# settings.py
+WEBMENTIONS = {
+    "DEFAULT_URL_PARAMETER_MAPPING": {"object_id": "id"},
+    "INCOMING_TARGET_MODEL_REQUIRED": True,
+    "TIMEOUT": 10,
+}
 ```
 
 ## Required settings
@@ -128,27 +192,50 @@ May be either `https` or `http`. It should be `https`. This is used along with `
 
 Whether to use [Celery](https://docs.celeryq.dev/en/stable/) for processing webmentions. If `False`, you will need to run `python manage.py mentions_pending` to process webmentions.
 
+### User agent
+`WEBMENTIONS_USER_AGENT: str = f"django-wm/{mentions.__version__} (+{mentions.__url__})"`
 
-## Alternative formatting
+Value used in HTTP `User-Agent` header when making network requests.
 
-If you prefer, you may define a `WEBMENTIONS` object to contain your chosen settings.
+### Domain filtering: incoming allow list
 
-**Warning** You can only use one format so pick one and stick with it. If you define a `WEBMENTIONS` object, individual `WEBMENTIONS_...` settings will be ignored.
+`WEBMENTIONS_DOMAINS_INCOMING_ALLOW: Iterable[str] = None`  
 
-These are equivalent:
+> Mutually exclusive with `WEBMENTIONS_DOMAINS_INCOMING_DENY`.
 
-```python
-# settings.py
-WEBMENTIONS_DEFAULT_URL_PARAMETER_MAPPING: dict = {"object_id": "id"}
-WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED: bool = True
-WEBMENTIONS_TIMEOUT: float = 10
-```
+Only accept incoming webmentions from domains included in the given list.
 
-```python
-# settings.py
-WEBMENTIONS = {
-    "DEFAULT_URL_PARAMETER_MAPPING": {"object_id": "id"},
-    "INCOMING_TARGET_MODEL_REQUIRED": True,
-    "TIMEOUT": 10,
-}
-```
+### Domain filtering: incoming deny list
+
+`WEBMENTIONS_DOMAINS_INCOMING_DENY: Iterable[str] = None`  
+
+> Mutually exclusive with `WEBMENTIONS_DOMAINS_INCOMING_ALLOW`.
+
+Ignore any webmentions received from domains in the given list.
+
+### Domain filtering: outgoing allow list
+
+`WEBMENTIONS_DOMAINS_OUTGOING_ALLOW: Iterable[str] = None`  
+
+> Mutually exclusive with `WEBMENTIONS_DOMAINS_OUTGOING_DENY`.
+
+Only attempt to submit webmentions to domains in the given list.
+
+### Domain filtering: outgoing deny list
+
+`WEBMENTIONS_DOMAINS_OUTGOING_DENY: Iterable[str] = None`  
+
+> Mutually exclusive with `WEBMENTIONS_DOMAINS_OUTGOING_ALLOW`.
+
+Never attempt to submit webmentions to domains in the given list.
+
+### Domain filtering: outgoing override tag
+
+`WEBMENTIONS_DOMAINS_OUTGOING_OVERRIDE_TAG: str = None`
+
+A tag which can be applied to an HTML `<a>` element to reverse the effects of `WEBMENTIONS_DOMAINS_OUTGOING_ALLOW` or `WEBMENTIONS_DOMAINS_OUTGOING_DENY` for that individual link.
+
+May be applied as:  
+  - a class `<a class="my-override-string" …>`.  
+  - a data attribute `<a data-my-override-string …>`.  
+  - a custom attribute `<a my-override-string …>`.

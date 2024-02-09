@@ -2,6 +2,7 @@
 [[Glossary]]  
 [[Guides]]  
 
+[[Context Processors|Context-Processors]]  
 [[Endpoints]]  
 [[Management Commands|Management-Commands]]  
 [[Microformats]]  
