@@ -89,7 +89,7 @@ WEBMENTIONS_DOMAINS_OUTGOING_DENY: Iterable[str] = {
   "*.my-enemies.org",  # Subdomain wildcard
 }
 
-WEBMENTIONS_DOMAINS_OUTGOING_OVERRIDE: str = "wm-override"
+WEBMENTIONS_DOMAINS_OUTGOING_OVERRIDE_TAG: str = "wm-override"
 ```
 
 ## Alternative formatting
