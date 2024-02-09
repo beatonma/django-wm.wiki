@@ -17,7 +17,7 @@
 	- [`WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED`](#model-required)
 	- [`WEBMENTIONS_MAX_RETRIES`](#retry-attempts)
 	- [`WEBMENTIONS_RETRY_INTERVAL`](#retry-interval)
-	- [`WEBMENTIONS_TIMEOUT`](#timeout)
+	- [`WEBMENTIONS_TIMEOUT`](#network-timeout)
 	- [`WEBMENTIONS_URL_SCHEME`](#url-scheme)
 	- [`WEBMENTIONS_USE_CELERY`](#use-celery)
 	- [`WEBMENTIONS_USER_AGENT`](#user-agent)
