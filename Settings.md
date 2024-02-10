@@ -13,7 +13,8 @@
 	- [`WEBMENTIONS_DOMAINS_INCOMING_DENY`](#WEBMENTIONS_DOMAINS_INCOMING_DENY)
 	- [`WEBMENTIONS_DOMAINS_OUTGOING_ALLOW`](#WEBMENTIONS_DOMAINS_OUTGOING_ALLOW)
 	- [`WEBMENTIONS_DOMAINS_OUTGOING_DENY`](#WEBMENTIONS_DOMAINS_OUTGOING_DENY)
-	- [`WEBMENTIONS_DOMAINS_OUTGOING_OVERRIDE_TAG`](#WEBMENTIONS_DOMAINS_OUTGOING_OVERRIDE_TAG)
+    - [`WEBMENTIONS_DOMAINS_OUTGOING_TAG_ALLOW`](#WEBMENTIONS_DOMAINS_OUTGOING_TAG_ALLOW)
+    - [`WEBMENTIONS_DOMAINS_OUTGOING_TAG_DENY`](#WEBMENTIONS_DOMAINS_OUTGOING_TAG_DENY)
 	- [`WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED`](#WEBMENTIONS_INCOMING_TARGET_MODEL_REQUIRED)
 	- [`WEBMENTIONS_MAX_RETRIES`](#WEBMENTIONS_MAX_RETRIES)
 	- [`WEBMENTIONS_RETRY_INTERVAL`](#WEBMENTIONS_RETRY_INTERVAL)
@@ -89,7 +90,8 @@ WEBMENTIONS_DOMAINS_OUTGOING_DENY: Iterable[str] = {
   "*.my-enemies.org",  # Subdomain wildcard
 }
 
-WEBMENTIONS_DOMAINS_OUTGOING_OVERRIDE_TAG: str = "wm-override"
+WEBMENTIONS_DOMAINS_OUTGOING_TAG_ALLOW: str = "wm-send"
+WEBMENTIONS_DOMAINS_OUTGOING_TAG_DENY: str = "wm-no-send"
 ```
 
 ## Alternative formatting
@@ -211,16 +213,29 @@ Never attempt to submit webmentions to domains in the given list. See [accepted 
 
 ----
 
-### <a id="WEBMENTIONS_DOMAINS_OUTGOING_OVERRIDE_TAG"></a>Domain filtering: outgoing override tag
+### <a id="WEBMENTIONS_DOMAINS_OUTGOING_TAG_ALLOW"></a>Domain filtering: allow tag
 
-`WEBMENTIONS_DOMAINS_OUTGOING_OVERRIDE_TAG: str = None`
+`WEBMENTIONS_DOMAINS_OUTGOING_TAG_ALLOW: str = None`
 
-A tag which can be applied to an HTML `<a>` element to reverse the effects of `WEBMENTIONS_DOMAINS_OUTGOING_ALLOW` or `WEBMENTIONS_DOMAINS_OUTGOING_DENY` for that individual link.
+A tag which can be applied to an HTML `<a>` element to override `WEBMENTIONS_DOMAINS_OUTGOING_DENY` for that individual link.
 
 May be applied as:  
-  - a class `<a class="my-override-string" …>`.  
-  - a data attribute `<a data-my-override-string …>`.  
-  - a custom attribute `<a my-override-string …>`.
+  - a class `<a class="my-override-string" …`.  
+  - a data attribute `<a data-my-override-string …`.  
+  - a custom attribute `<a my-override-string …`.
+
+----
+
+### <a id="WEBMENTIONS_DOMAINS_OUTGOING_TAG_DENY"></a>Domain filtering: deny tag
+
+`WEBMENTIONS_DOMAINS_OUTGOING_TAG_DENY: str = None`
+
+A tag which can be applied to an HTML `<a>` element to override `WEBMENTIONS_DOMAINS_OUTGOING_ALLOW` for that individual link.
+
+May be applied as:  
+  - a class `<a class="my-override-string" …`.  
+  - a data attribute `<a data-my-override-string …`.  
+  - a custom attribute `<a my-override-string …`.
 
 ----
 
